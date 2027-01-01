@@ -17,6 +17,7 @@ x-sel-base: &sel-base
     - /etc/sel/sel.env
   environment:
     SEL_GUNICORN_BIND: unix:/run/sel/gunicorn.sock
+    HOME: /tmp                             # Gunicorn 27 escribe su control server en HOME; el rootfs es de solo lectura
   volumes:
     - /var/lib/sel:/var/lib/sel            # SQLite (sel.sqlite3) y fotos (media/)
     - /run/sel:/run/sel                    # socket de Gunicorn, compartido con proxy-caddy
