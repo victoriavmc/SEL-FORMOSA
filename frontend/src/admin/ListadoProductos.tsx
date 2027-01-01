@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { descargarArchivo, ErrorApi, pedir } from '../api/cliente'
 import { AdminLayout } from './AdminLayout'
 import { ETIQUETA_ESTADO, pesos, type ProductoAdmin } from './tipos'
+import './listado-movil.css'
 
 type Pestana = 'todos' | 'publicados' | 'pausados' | 'papelera'
 
@@ -227,7 +228,7 @@ export function ListadoProductos() {
                 return (
                   <tr key={p.id}>
                     {permiteExportar && (
-                      <td>
+                      <td data-etiqueta="Incluir en PDF" className="admin-celda-seleccion">
                         {p.estado === 'publicado' && (
                           <input
                             type="checkbox"
@@ -238,21 +239,21 @@ export function ListadoProductos() {
                         )}
                       </td>
                     )}
-                    <td>
+                    <td className="admin-celda-foto">
                       <img className="admin-miniatura" src={p.foto_url} alt="" width="64" height="64" loading="lazy" />
                     </td>
-                    <td>
+                    <td className="admin-celda-producto">
                       <strong>{p.nombre}</strong>
                       <br />
                       <span className="admin-secundario">{p.presentacion}</span>
                     </td>
-                    <td>{pesos(p.precio_lista)}</td>
-                    <td>{p.precio_efectivo === null ? '—' : pesos(p.precio_efectivo)}</td>
-                    <td>{p.en_oferta ? 'Sí' : 'No'}</td>
-                    <td>
+                    <td data-etiqueta="Precio de lista">{pesos(p.precio_lista)}</td>
+                    <td data-etiqueta="En efectivo">{p.precio_efectivo === null ? '—' : pesos(p.precio_efectivo)}</td>
+                    <td data-etiqueta="Oferta">{p.en_oferta ? 'Sí' : 'No'}</td>
+                    <td data-etiqueta="Estado">
                       <span className={`admin-estado admin-estado--${p.estado}`}>{ETIQUETA_ESTADO[p.estado]}</span>
                     </td>
-                    <td>
+                    <td className="admin-celda-acciones">
                       {confirmaEliminar && (
                         <div className="admin-confirmar" role="group" aria-label={`Confirmar eliminar ${p.nombre}`}>
                           <span>¿Mandar «{p.nombre}» a la papelera?</span>

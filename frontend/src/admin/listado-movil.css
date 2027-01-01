@@ -1,0 +1,123 @@
+/* Listado de productos en celular: cada producto se muestra como tarjeta.
+   En escritorio (más de 760 px) no cambia nada: sigue la tabla. */
+@media (max-width: 760px) {
+  .panel-tarjeta .admin-tabla-contenedor {
+    overflow: visible;
+  }
+
+  /* Encabezados ocultos visualmente, pero presentes para lectores de pantalla. */
+  .panel-tarjeta .admin-tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .panel-tarjeta .admin-tabla,
+  .panel-tarjeta .admin-tabla tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .panel-tarjeta .admin-tabla tr {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.6rem 0.75rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #dbe3ec;
+  }
+
+  .panel-tarjeta .admin-tabla td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left !important;
+    white-space: normal !important;
+    vertical-align: middle;
+  }
+
+  /* Etiqueta encima de cada dato: "Precio de lista", "Estado", etc. */
+  .panel-tarjeta .admin-tabla td[data-etiqueta]::before {
+    content: attr(data-etiqueta);
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.75rem;
+    color: #5b6b7a;
+  }
+
+  /* Distribución de la tarjeta:
+     fila 1: selección (si existe) a todo el ancho
+     izquierda: foto; derecha: nombre y presentación
+     luego precios, oferta y estado en dos columnas
+     abajo: acciones a todo el ancho */
+  .panel-tarjeta .admin-celda-seleccion {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .panel-tarjeta .admin-celda-foto {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+  }
+
+  .panel-tarjeta .admin-celda-foto .admin-miniatura {
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .panel-tarjeta .admin-celda-producto {
+    grid-column: 2 / span 2;
+    grid-row: 2;
+  }
+
+  .panel-tarjeta .admin-tabla td[data-etiqueta='Precio de lista'] {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .panel-tarjeta .admin-tabla td[data-etiqueta='En efectivo'] {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  .panel-tarjeta .admin-tabla td[data-etiqueta='Oferta'] {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  .panel-tarjeta .admin-tabla td[data-etiqueta='Estado'] {
+    grid-column: 3;
+    grid-row: 4;
+  }
+
+  .panel-tarjeta .admin-celda-acciones {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  /* Botones de acción: ocupan el ancho disponible y se acomodan en varias filas si hace falta. */
+  .panel-tarjeta .admin-celda-acciones .admin-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .panel-tarjeta .admin-celda-acciones .boton {
+    flex: 1 1 auto;
+    min-height: 44px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .panel-tarjeta .admin-celda-acciones .admin-confirmar {
+    display: grid;
+    gap: 0.5rem;
+  }
+}
