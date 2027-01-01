@@ -1,120 +1,170 @@
-# SEL — Catálogo web con panel de administración
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=W8ErRXk7x9M">
+    <img src="docs/sel-demo.webp" width="760" alt="Ver la demo de SEL en YouTube. Catálogo web autogestionable con consultas por WhatsApp.">
+  </a>
+</p>
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/victoriavmc/SEL-FORMOSA)
-[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/victoriavmc/sel-formosa?utm_source=readme&utm_medium=badge)
+<p align="center">
+  <strong><a href="https://www.youtube.com/watch?v=W8ErRXk7x9M">▶ Ver demo en YouTube · 3:17</a></strong>
+  &nbsp; · &nbsp; <a href="#instalación-local">Instalación local</a>
+  &nbsp; · &nbsp; <a href="#documentación">Documentación</a>
+</p>
 
-Aplicación web para un comercio de servicios y productos: catálogo público con consulta por WhatsApp, panel privado para cargar y publicar productos, exportación de catálogo a PDF y gestión de accesos con roles.
+# SEL · Catálogo y panel de administración
 
-Es un proyecto real, desarrollado para un cliente. Los datos de contacto (teléfonos y correos) no están en el código: se configuran con variables de entorno.
+Desarrollé SEL para un comercio de **piletas y aire acondicionado en Formosa, Argentina**. El equipo puede actualizar precios y publicar ofertas por su cuenta. Quien visita la web elige productos o servicios y continúa la conversación por WhatsApp, sin registrarse.
 
-## Qué incluye
+## Del catálogo a WhatsApp
 
-- **Sitio público:** productos publicados, servicios y consulta por WhatsApp. Sin registro de visitantes, sin carrito ni pagos.
-- **Panel de la encargada:** alta y edición de productos, precios con sugerencia, fotos validadas y convertidas a WebP, publicación, papelera, orden de ofertas y exportación a PDF.
-- **Panel de administración de accesos:** activación de cuentas, enlaces de recuperación, contraseñas temporales y un código por correo para la propia cuenta.
-- **Seguridad:** Argon2id, límites de intentos compartidos entre procesos, tokens de un solo uso con vencimiento, roles con denegación por defecto y auditoría sin datos sensibles.
+Si una persona elige dos unidades de cloro y una de alguicida, el sitio prepara un mensaje con el detalle y las cantidades. Si pide un presupuesto para limpiar un aire acondicionado, el mensaje ya identifica el servicio. La persona revisa el texto y decide cuándo enviarlo. El comercio coordina la venta y el pago por fuera de la web.
 
-## Stack
+| Quién usa SEL | Qué puede hacer |
+| --- | --- |
+| **Visitante** | Consultar productos, comparar precios de lista y en efectivo, y solicitar presupuestos. |
+| **Encargada del catálogo** | Editar productos y fotos, ajustar el precio sugerido, ordenar ofertas, recuperar productos de la papelera y exportar el catálogo a PDF. |
+| **Administración de accesos** | Gestionar activaciones, reenviar enlaces de recuperación y generar contraseñas temporales. |
 
-- **Backend:** Python, Django 5.2 LTS, Django REST Framework, SQLite en modo WAL, Pillow, reportlab.
-- **Frontend:** React, TypeScript, Vite. Estilos propios sin framework.
-- **Producción prevista:** Caddy como proxy, Gunicorn con systemd, sin Docker. Ver `backend/deploy/`.
+## Arquitectura
 
-## Instalación desde cero
+El sitio público y el panel comparten una interfaz en **React y TypeScript**. La API de **Django REST Framework** aplica los permisos de cada rol y calcula las sugerencias de precio. La encargada decide el importe final antes de publicar.
 
-Requisitos: Python 3.12 o superior y Node.js 22 o superior.
+| Componente | Tecnologías y responsabilidades |
+| --- | --- |
+| [Interfaz](frontend/src/) | React, TypeScript, Vite y CSS propio. En desarrollo, Vite reenvía las solicitudes de `/api/` a Django. |
+| [API y datos](backend/) | Python, Django 5.2 LTS, Django REST Framework y SQLite en modo WAL. |
+| [Catálogo](backend/catalog/) | Pillow valida y convierte las fotos a WebP. ReportLab genera el PDF para compartir. |
+| [Accesos](backend/accounts/) | Argon2id, permisos denegados por defecto, límites de intentos compartidos entre procesos y enlaces de un solo uso con vencimiento. La auditoría omite datos sensibles. |
 
-### 1. Configuración
+## Instalación local
 
-Copiá los archivos de ejemplo y completá lo necesario. Los valores de ejemplo funcionan para probar.
+Necesitás **Python 3.12 o superior** y **Node.js 22 o superior**. Abrí dos terminales en la raíz del repositorio. Los pasos suponen una copia nueva del proyecto. Si tu sistema usa `python3`, reemplazá `python` por `python3` al generar la clave y crear el entorno virtual.
+
+### 1. Preparar el entorno
+
+En la primera terminal, copiá los archivos de ejemplo y generá la clave de Django. Si ya tenés archivos de configuración, conservá los tuyos.
 
 ```bash
 cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env.local
+python backend/deploy/generar_secretos.py backend/.env
 ```
 
-En `backend/.env` definí `DJANGO_SECRET_KEY`. Podés generarla con:
+Para probar el catálogo con datos ficticios, cambiá estas dos variables en `backend/.env` antes de iniciar el servidor.
 
-```bash
-python -c "import secrets; print(secrets.token_urlsafe(64))"
+```dotenv
+DJANGO_DEBUG=True
+SEL_MODO_DEMO=True
 ```
 
-### 2. Backend
+### 2. Iniciar la API
+
+<details open>
+<summary><strong>Linux y macOS</strong></summary>
 
 ```bash
 cd backend
 python -m venv .venv
-.venv/bin/pip install -r requirements.txt        # en Windows: .venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python manage.py migrate
-.venv/bin/python manage.py crear_usuario encargada@ejemplo.com --rol encargada
+.venv/bin/python manage.py cargar_demo
 .venv/bin/python manage.py runserver 127.0.0.1:8000
 ```
 
-El comando `crear_usuario` no pide contraseña: imprime en la consola un enlace para que la persona la cree (el correo sale por consola en desarrollo).
+</details>
 
-### 3. Frontend
+<details>
+<summary><strong>Windows · PowerShell</strong></summary>
 
-En otra terminal:
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py cargar_demo
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+```
+
+</details>
+
+<details>
+<summary><strong>Empezar con el catálogo vacío y una cuenta propia</strong></summary>
+
+Dejá `SEL_MODO_DEMO=False` desde el primer paso. Después de las migraciones, reemplazá la instrucción de `cargar_demo` por la de creación de cuenta.
+
+```bash
+.venv/bin/python manage.py crear_usuario encargada@ejemplo.com --rol encargada
+```
+
+En Windows usá `.\.venv\Scripts\python.exe` en lugar de `.venv/bin/python`. Con la configuración local de ejemplo, el enlace para crear la contraseña aparece en la primera terminal.
+
+</details>
+
+### 3. Iniciar la web
+
+En la segunda terminal, desde la raíz del repositorio, ejecutá estos comandos.
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Abrí <http://localhost:5173/ingresar>.
+Abrí el [catálogo público](http://localhost:5173/) o [ingresá al panel](http://localhost:5173/ingresar).
 
-## Configuración
+<details>
+<summary><strong>Cuentas y productos de demostración</strong></summary>
 
-| Variable                                                                 | Dónde                 | Para qué                                                   |
-| ------------------------------------------------------------------------ | --------------------- | ---------------------------------------------------------- |
-| `DJANGO_SECRET_KEY`                                                      | `backend/.env`        | Firma de sesiones y tokens. Obligatoria                    |
-| `DJANGO_DEBUG`                                                           | `backend/.env`        | `True` sólo en desarrollo                                  |
-| `DJANGO_ALLOWED_HOSTS`                                                   | `backend/.env`        | Dominios permitidos en producción                          |
-| `SEL_FRONTEND_URL`                                                       | `backend/.env`        | Dirección pública para los enlaces de correo               |
-| `SEL_WHATSAPP_NUMERO` / `SEL_WHATSAPP_MOSTRAR`                           | `backend/.env`        | WhatsApp y teléfono en los PDF                             |
-| `EMAIL_*`                                                                | `backend/.env`        | Correo SMTP. Sin configurar, los correos salen por consola |
-| `VITE_WHATSAPP_NUMERO` / `VITE_TELEFONO_MOSTRAR` / `VITE_WHATSAPP_ADMIN` | `frontend/.env.local` | Contacto que muestra el sitio                              |
+La demo incluye seis productos, dos en oferta, y [fotos de ejemplo](backend/demo/fotos/). Podés repetir `cargar_demo` sin duplicar productos ni cuentas.
 
-Si una variable de contacto falta, se usa un valor de ejemplo que no corresponde a ningún negocio.
+Hay dos perfiles de prueba, uno para gestionar el catálogo y otro para administrar accesos. Podés consultar los datos de ingreso en la sección `usuarios` del [archivo de demostración](backend/demo/datos_demo.json).
 
-## Modo demostración
+Estas cuentas son exclusivas del entorno local. El comando requiere `DJANGO_DEBUG=True` y `SEL_MODO_DEMO=True`. En este modo los correos se imprimen en la consola.
 
-Para ver el sistema funcionando sin cargar datos a mano, hay un modo demostración con productos de ejemplo y dos cuentas de prueba. Los datos están en `backend/demo/datos_demo.json`.
+</details>
 
-Cuentas de prueba (sólo para demostración, no existen en producción):
+<details>
+<summary><strong>Variables de entorno y contacto del comercio</strong></summary>
 
-| Rol | Correo | Contraseña |
-|---|---|---|
-| Administrador (recuperación y accesos) | `admin@slp.com` | `ModeloPrueba2112` |
-| Encargado (productos) | `encargado@slp.com` | `ModeloPrueba2112` |
+Configurá los teléfonos y correos en los archivos locales. Los valores de contacto de ejemplo son ficticios.
 
-Para cargarlos en tu computadora, con la base de desarrollo:
+| Archivo | Variables | Uso |
+| --- | --- | --- |
+| [backend/.env](backend/.env.example) | `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS` | Firma de sesiones y tokens, depuración y dominios permitidos. |
+| backend/.env | `SEL_FRONTEND_URL`, `EMAIL_*` | Enlaces de recuperación y envío de correos. |
+| backend/.env | `SEL_WHATSAPP_NUMERO`, `SEL_WHATSAPP_MOSTRAR` | Contacto en los PDF. |
+| [frontend/.env.local](frontend/.env.example) | `VITE_WHATSAPP_NUMERO`, `VITE_TELEFONO_MOSTRAR`, `VITE_WHATSAPP_ADMIN` | Contacto en la web y enlaces de WhatsApp. |
 
-```bash
-cd backend
-# En backend/.env: SEL_MODO_DEMO=True y DJANGO_DEBUG=True
-.venv/bin/python manage.py cargar_demo
-```
+</details>
 
-El comando se niega a correr si `DJANGO_DEBUG` está apagado o si `SEL_MODO_DEMO` no está activo. En modo demostración no sale ningún correo real: los correos se imprimen en la consola. Es idempotente: si lo ejecutás de nuevo, no duplica cuentas ni productos.
+<details>
+<summary><strong>Pruebas y compilación</strong></summary>
 
-Los seis productos de ejemplo incluyen dos en oferta. Las fotos están en `backend/demo/fotos/`.
-
-## Pruebas
+Desde la raíz del repositorio, con las dependencias instaladas, ejecutá las pruebas de Django y las verificaciones del frontend.
 
 ```bash
 cd backend
 .venv/bin/python manage.py test accounts catalog
-
 cd ../frontend
 npm run build
 npm run lint
 ```
 
+En Windows usá `.\.venv\Scripts\python.exe` para ejecutar las pruebas de Django.
+
+</details>
+
 ## Documentación
 
-- [Decisiones](docs/DECISIONES.md)
-- [Arquitectura](docs/ARQUITECTURA.md)
-- [Pruebas locales](docs/PRUEBAS-LOCALES.md)
-- [Validación de despliegue](backend/deploy/VALIDACION-VPS.md)
+| Tema | Guías |
+| --- | --- |
+| Diseño | [Decisiones del proyecto](docs/DECISIONES.md) · [Arquitectura inicial](docs/ARQUITECTURA.md) |
+| Verificación | [Pruebas locales](docs/PRUEBAS-LOCALES.md) · [Validación en el VPS](backend/deploy/VALIDACION-VPS.md) |
+| Despliegue | [VPS compartido con Docker Compose](backend/deploy/vps/README.md) · [Instalación directa con systemd](backend/deploy/README.md) |
+
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/victoriavmc/SEL-FORMOSA)
+[![Diagrama de arquitectura en GitDiagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/victoriavmc/sel-formosa?utm_source=readme&utm_medium=badge)
+
+---
+
+**Victoria Valentina Maidana Corti** · Licenciada en Sistemas de Información<br>
+[LinkedIn](https://www.linkedin.com/in/victoriavmc/) · [GitHub](https://github.com/victoriavmc)
