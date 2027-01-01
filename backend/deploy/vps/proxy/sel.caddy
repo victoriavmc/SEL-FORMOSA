@@ -27,6 +27,13 @@
                 file_server
         }
 
+        # Imágenes públicas: sin hash en el nombre, así que se cachean 30 días.
+        handle /img/* {
+                root * /srv/sel-web
+                header Cache-Control "public, max-age=2592000"
+                file_server
+        }
+
         # API de Django por socket Unix: no hay puerto TCP de Gunicorn.
         handle /api/* {
                 reverse_proxy unix//run/sel/gunicorn.sock {
