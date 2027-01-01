@@ -1,5 +1,8 @@
 # SEL — Catálogo web con panel de administración
 
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/victoriavmc/SEL-FORMOSA)
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/victoriavmc/sel-formosa?utm_source=readme&utm_medium=badge)
+
 Aplicación web para un comercio de servicios y productos: catálogo público con consulta por WhatsApp, panel privado para cargar y publicar productos, exportación de catálogo a PDF y gestión de accesos con roles.
 
 Es un proyecto real, desarrollado para un cliente. Los datos de contacto (teléfonos y correos) no están en el código: se configuran con variables de entorno.
@@ -63,15 +66,15 @@ Abrí <http://localhost:5173/ingresar>.
 
 ## Configuración
 
-| Variable | Dónde | Para qué |
-|---|---|---|
-| `DJANGO_SECRET_KEY` | `backend/.env` | Firma de sesiones y tokens. Obligatoria |
-| `DJANGO_DEBUG` | `backend/.env` | `True` sólo en desarrollo |
-| `DJANGO_ALLOWED_HOSTS` | `backend/.env` | Dominios permitidos en producción |
-| `SEL_FRONTEND_URL` | `backend/.env` | Dirección pública para los enlaces de correo |
-| `SEL_WHATSAPP_NUMERO` / `SEL_WHATSAPP_MOSTRAR` | `backend/.env` | WhatsApp y teléfono en los PDF |
-| `EMAIL_*` | `backend/.env` | Correo SMTP. Sin configurar, los correos salen por consola |
-| `VITE_WHATSAPP_NUMERO` / `VITE_TELEFONO_MOSTRAR` / `VITE_WHATSAPP_ADMIN` | `frontend/.env.local` | Contacto que muestra el sitio |
+| Variable                                                                 | Dónde                 | Para qué                                                   |
+| ------------------------------------------------------------------------ | --------------------- | ---------------------------------------------------------- |
+| `DJANGO_SECRET_KEY`                                                      | `backend/.env`        | Firma de sesiones y tokens. Obligatoria                    |
+| `DJANGO_DEBUG`                                                           | `backend/.env`        | `True` sólo en desarrollo                                  |
+| `DJANGO_ALLOWED_HOSTS`                                                   | `backend/.env`        | Dominios permitidos en producción                          |
+| `SEL_FRONTEND_URL`                                                       | `backend/.env`        | Dirección pública para los enlaces de correo               |
+| `SEL_WHATSAPP_NUMERO` / `SEL_WHATSAPP_MOSTRAR`                           | `backend/.env`        | WhatsApp y teléfono en los PDF                             |
+| `EMAIL_*`                                                                | `backend/.env`        | Correo SMTP. Sin configurar, los correos salen por consola |
+| `VITE_WHATSAPP_NUMERO` / `VITE_TELEFONO_MOSTRAR` / `VITE_WHATSAPP_ADMIN` | `frontend/.env.local` | Contacto que muestra el sitio                              |
 
 Si una variable de contacto falta, se usa un valor de ejemplo que no corresponde a ningún negocio.
 
