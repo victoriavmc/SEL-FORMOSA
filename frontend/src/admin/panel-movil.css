@@ -1,0 +1,23 @@
+/* Panel en celular: menú de cuenta y datos de acceso.
+   Solo aplica hasta 520 px. */
+@media (max-width: 520px) {
+  /* El menú se ancla a la derecha del botón de cuenta, no a la izquierda,
+     y nunca supera el ancho de la pantalla. */
+  .panel-cabecera__cuenta .panel-menu {
+    left: auto;
+    right: 0;
+    min-width: min(260px, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+  }
+
+  /* Datos de cuenta: etiqueta arriba y valor debajo, para que el correo tenga todo el ancho.
+     Se repite la clase para ganarle a la regla base de estilos.css, que se carga después. */
+  .admin-datos.admin-datos {
+    grid-template-columns: 1fr;
+    gap: 0.1rem 0;
+  }
+
+  .admin-datos.admin-datos dd {
+    margin: 0 0 0.6rem;
+  }
+}
