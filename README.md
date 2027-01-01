@@ -82,6 +82,29 @@ Si una variable de contacto falta, se usa un valor de ejemplo que no corresponde
 
 Las imágenes del sitio están en `frontend/public/img/`. Las fotos de productos que se cargan desde el panel se guardan en `backend/media/` y no se versionan.
 
+## Modo demostración
+
+Para ver el sistema funcionando sin cargar datos a mano, hay un modo demostración con productos de ejemplo y dos cuentas de prueba. Los datos están en `backend/demo/datos_demo.json`.
+
+Cuentas de prueba (sólo para demostración, no existen en producción):
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador (recuperación y accesos) | `admin@slp.com` | `ModeloPrueba2112` |
+| Encargado (productos) | `encargado@slp.com` | `ModeloPrueba2112` |
+
+Para cargarlos en tu computadora, con la base de desarrollo:
+
+```bash
+cd backend
+# En backend/.env: SEL_MODO_DEMO=True y DJANGO_DEBUG=True
+.venv/bin/python manage.py cargar_demo
+```
+
+El comando se niega a correr si `DJANGO_DEBUG` está apagado o si `SEL_MODO_DEMO` no está activo. En modo demostración no sale ningún correo real: los correos se imprimen en la consola. Es idempotente: si lo ejecutás de nuevo, no duplica cuentas ni productos.
+
+Los seis productos de ejemplo incluyen dos en oferta. Las fotos están en `backend/demo/fotos/`.
+
 ## Pruebas
 
 ```bash
