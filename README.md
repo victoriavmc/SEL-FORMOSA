@@ -78,10 +78,6 @@ Abrí <http://localhost:5173/ingresar>.
 
 Si una variable de contacto falta, se usa un valor de ejemplo que no corresponde a ningún negocio.
 
-## Imágenes
-
-Las imágenes del sitio están en `frontend/public/img/`. Las fotos de productos que se cargan desde el panel se guardan en `backend/media/` y no se versionan.
-
 ## Modo demostración
 
 Para ver el sistema funcionando sin cargar datos a mano, hay un modo demostración con productos de ejemplo y dos cuentas de prueba. Los datos están en `backend/demo/datos_demo.json`.
@@ -120,10 +116,5 @@ npm run lint
 
 - [Decisiones](docs/DECISIONES.md)
 - [Arquitectura](docs/ARQUITECTURA.md)
-- [Seguridad](docs/SEGURIDAD.md): controles implementados, verificados y pendientes.
 - [Pruebas locales](docs/PRUEBAS-LOCALES.md)
 - [Validación de despliegue](backend/deploy/VALIDACION-VPS.md)
-
-## Estado
-
-Funcional en desarrollo. No está desplegado en producción: la validación en el servidor está documentada y pendiente. Ver `docs/SEGURIDAD.md`.
