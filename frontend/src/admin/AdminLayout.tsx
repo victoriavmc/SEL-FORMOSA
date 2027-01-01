@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useSesion } from '../auth/contextoSesion'
+import './panel-movil.css'
 
 const ETIQUETA_ROL: Record<string, string> = {
   encargada: 'Encargada de productos',

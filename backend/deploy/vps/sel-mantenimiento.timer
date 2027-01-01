@@ -1,0 +1,12 @@
+# Se ejecuta cada hora en punto, aunque nadie visite el sitio.
+# Persistent=true: si el servidor estuvo apagado, corre al arrancar.
+[Unit]
+Description=SEL - Mantenimiento cada hora
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=sel-mantenimiento.service
+
+[Install]
+WantedBy=timers.target

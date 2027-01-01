@@ -1,0 +1,11 @@
+# SEL
+
+> SEL ofrece servicios de piletas y aire acondicionado en Formosa. Las consultas se coordinan por WhatsApp.
+
+## Páginas públicas
+
+- [Inicio](/): información de servicios y contacto por WhatsApp.
+
+## No indexar
+
+Las pantallas de acceso, recuperación y administración están excluidas en robots.txt.

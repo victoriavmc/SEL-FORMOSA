@@ -1,0 +1,13 @@
+# Mantenimiento de SEL dentro del contenedor (purga de auditoría, límites vencidos, sesiones y WAL).
+# Se ejecuta en un contenedor efímero: no corre dentro de sel-web ni reinicia otros servicios.
+# Ruta prevista en el VPS: /etc/systemd/system/sel-mantenimiento.service
+[Unit]
+Description=SEL - Mantenimiento (contenedor efímero)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/sel/backend/deploy/vps/sel
+# Verificar la ruta de docker con: command -v docker
+ExecStart=/usr/bin/docker compose -f compose.yaml --profile tasks run --rm sel-manage python manage.py mantenimiento_sel

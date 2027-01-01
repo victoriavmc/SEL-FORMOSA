@@ -1,0 +1,65 @@
+# Bloque de SEL para el Caddyfile compartido (/opt/proxy/Caddyfile).
+# Agregar AL FINAL del archivo. No reemplaza ni modifica los bloques de ChispaBox.
+# El dominio viene de SEL_DOMAIN (en /opt/proxy/.env). Al migrar a selformosa.com: cambiar solo esa variable
+# y agregar un bloque de redirección permanente desde sel.chispabox.io.
+#
+# Rutas dentro del contenedor proxy-caddy (ver compose del proxy):
+#   /run/sel                 -> socket de Gunicorn (unix:/run/sel/gunicorn.sock)
+#   /srv/sel-media           -> fotos públicas (solo lectura)
+#   /srv/sel-web             -> frontend compilado (solo lectura)
+
+{$SEL_DOMAIN} {
+        encode zstd gzip
+
+        header {
+                Strict-Transport-Security "max-age=300"
+                Referrer-Policy "no-referrer"
+                X-Content-Type-Options "nosniff"
+                X-Frame-Options "DENY"
+                Permissions-Policy "camera=(), microphone=(), geolocation=()"
+                -Server
+        }
+
+        # Archivos con hash en el nombre (Vite): se cachean un año sin revalidar.
+        handle /assets/* {
+                root * /srv/sel-web
+                header Cache-Control "public, max-age=31536000, immutable"
+                file_server
+        }
+
+        # Imágenes públicas: sin hash en el nombre, así que se cachean 30 días.
+        handle /img/* {
+                root * /srv/sel-web
+                header Cache-Control "public, max-age=2592000"
+                file_server
+        }
+
+        # API de Django por socket Unix: no hay puerto TCP de Gunicorn.
+        handle /api/* {
+                reverse_proxy unix//run/sel/gunicorn.sock {
+                        header_up X-Forwarded-Proto https
+                }
+        }
+
+        # Fotos públicas. handle_path quita el prefijo /media antes de buscar el archivo.
+        handle_path /media/* {
+                root * /srv/sel-media
+                header Cache-Control "public, max-age=86400"
+                file_server
+        }
+
+        # Pantallas con tokens o sesiones: nunca se guardan en caché.
+        handle /clave/* {
+                root * /srv/sel-web
+                header Cache-Control "no-store"
+                try_files {path} /index.html
+                file_server
+        }
+
+        # Resto del frontend compilado.
+        handle {
+                root * /srv/sel-web
+                try_files {path} /index.html
+                file_server
+        }
+}
