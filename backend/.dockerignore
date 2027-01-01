@@ -1,0 +1,20 @@
+# Nada de esto entra en la imagen: secretos, datos locales y artefactos de desarrollo.
+.env
+.env.*
+*.sqlite3
+*.sqlite3-*
+media/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+node_modules/
+tests/
+tests_*.py
+*/tests.py
+*/tests_*.py
+demo/
+.git/
+deploy/vps/proxy/

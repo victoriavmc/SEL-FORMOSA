@@ -1,0 +1,75 @@
+# SEL en contenedor. Proyecto Compose propio: no comparte red ni volúmenes con otros clientes.
+# Ruta prevista en el VPS: /srv/sel/backend/deploy/vps/sel/compose.yaml
+# Secretos: /etc/sel/sel.env (fuera del repositorio, root:sel 640).
+#
+# Uso:
+#   docker compose -f compose.yaml build sel-web
+#   docker compose -f compose.yaml up -d sel-web
+#   docker compose -f compose.yaml --profile tasks run --rm sel-manage python manage.py migrate
+name: sel
+
+x-sel-base: &sel-base
+  build:
+    context: ../../..          # carpeta backend/
+    dockerfile: deploy/vps/sel/Dockerfile
+  image: sel-backend:${SEL_VERSION:-dev}   # versión explícita para poder volver atrás
+  env_file:
+    - /etc/sel/sel.env
+  environment:
+    SEL_GUNICORN_BIND: unix:/run/sel/gunicorn.sock
+  volumes:
+    - /var/lib/sel:/var/lib/sel            # SQLite (sel.sqlite3) y fotos (media/)
+    - /run/sel:/run/sel                    # socket de Gunicorn, compartido con proxy-caddy
+  networks:
+    - sel-net                              # red propia de SEL; no se une a "edge"
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "5"
+
+services:
+  sel-web:
+    <<: *sel-base
+    container_name: sel-web
+    restart: unless-stopped
+    command: ["gunicorn", "-c", "deploy/gunicorn.conf.py", "config.wsgi:application"]
+    # 1 worker y 384 MiB: ver medición en la Etapa 5. Gunicorn no escucha en ningún puerto TCP.
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 384M
+          pids: 128
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.socket(socket.AF_UNIX); s.connect('/run/sel/gunicorn.sock')"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # Tareas puntuales (migraciones, check, mantenimiento). No corre al iniciar el proyecto.
+  sel-manage:
+    <<: *sel-base
+    container_name: sel-manage
+    profiles: ["tasks"]
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 192M
+          pids: 64
+    command: ["python", "manage.py", "--help"]
+
+networks:
+  sel-net:
+    name: sel-net
+    driver: bridge                         # con salida a Internet: permite SMTP (587)
