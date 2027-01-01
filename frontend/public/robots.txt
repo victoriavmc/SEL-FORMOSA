@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Paneles y pantallas con sesión o tokens: no indexar
+Disallow: /ingresar
+Disallow: /recuperar
+Disallow: /codigo-acceso
+Disallow: /clave/
+Disallow: /recuperacion
+Disallow: /cambiar-clave
+Disallow: /productos
+Disallow: /admin
