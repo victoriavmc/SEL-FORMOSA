@@ -86,11 +86,6 @@ export function Recuperar() {
           {enviando ? 'Enviando…' : 'Enviar enlace'}
         </button>
       </form>
-      <p className="acceso__ayuda">
-        ¿Sos la administradora?
-        <br />
-        <Link to="/codigo-acceso">Pedí un código por correo</Link>
-      </p>
     </AccesoLayout>
   )
 }
