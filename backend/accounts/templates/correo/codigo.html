@@ -1,0 +1,7 @@
+{% extends "correo/base.html" %}
+{% block contenido %}
+<p>Hola{% if nombre %} {{ nombre }}{% endif %},</p>
+<p>Usá este código para cambiar tu contraseña del panel de SEL:</p>
+<p style="margin:24px 0;text-align:center;font-size:30px;font-weight:bold;letter-spacing:8px;color:#0a1f4d;">{{ codigo }}</p>
+<p style="font-size:13px;color:#4a5468;">El código vence en {{ minutos }} minutos y se usa una sola vez. Nunca te pediremos tu contraseña por correo. Si no lo pediste, ignorá este correo.</p>
+{% endblock %}

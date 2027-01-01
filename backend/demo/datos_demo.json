@@ -1,0 +1,87 @@
+{
+  "aviso": "Datos de demostración. Sólo se cargan con SEL_MODO_DEMO=True y DJANGO_DEBUG=True. Nunca usar en producción.",
+  "usuarios": [
+    {
+      "email": "admin@slp.com",
+      "nombre": "Administrador",
+      "apellido": "Demo",
+      "rol": "recuperacion",
+      "password": "ModeloPrueba2112"
+    },
+    {
+      "email": "encargado@slp.com",
+      "nombre": "Encargado",
+      "apellido": "Demo",
+      "rol": "encargada",
+      "password": "ModeloPrueba2112"
+    }
+  ],
+  "productos": [
+    {
+      "nombre": "Cloro",
+      "presentacion": "El kg",
+      "marca": "MKD",
+      "descripcion": "",
+      "precio_lista": 12700,
+      "precio_efectivo": 9500,
+      "en_oferta": false,
+      "estado": "publicado",
+      "foto": "cloro.webp"
+    },
+    {
+      "nombre": "Pastillas de cloro",
+      "presentacion": "El kg",
+      "marca": "MKD",
+      "descripcion": "",
+      "precio_lista": 12700,
+      "precio_efectivo": 9500,
+      "en_oferta": false,
+      "estado": "publicado",
+      "foto": "pastillas-de-cloro.webp"
+    },
+    {
+      "nombre": "Alguicida",
+      "presentacion": "5 litros",
+      "marca": "MKD",
+      "descripcion": "",
+      "precio_lista": 29500,
+      "precio_efectivo": 22000,
+      "en_oferta": false,
+      "estado": "publicado",
+      "foto": "alguicida-5-litros.webp"
+    },
+    {
+      "nombre": "Clarificador",
+      "presentacion": "5 litros",
+      "marca": "MKD",
+      "descripcion": "",
+      "precio_lista": 29500,
+      "precio_efectivo": 22000,
+      "en_oferta": false,
+      "estado": "publicado",
+      "foto": "clarificador-5-litros.webp"
+    },
+    {
+      "nombre": "Regulador de pH",
+      "presentacion": "2kg",
+      "marca": "MKD",
+      "descripcion": "",
+      "precio_lista": 16000,
+      "precio_efectivo": 12000,
+      "en_oferta": true,
+      "estado": "publicado",
+      "foto": "regulador-ph-2kg.webp"
+    },
+    {
+      "nombre": "1 Alguicida + 1 Clarificador",
+      "presentacion": "5 litros",
+      "marca": "MKD",
+      "descripcion": "",
+      "precio_lista": 57500,
+      "precio_efectivo": 43000,
+      "en_oferta": true,
+      "estado": "publicado",
+      "foto": "alguicida-clarificador.webp"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Tarea periódica: purga de auditoría (30 días), límites vencidos, sesiones y WAL de SQLite.
+[Unit]
+Description=SEL - Mantenimiento (purga de auditoría y WAL)
+
+[Service]
+Type=oneshot
+User=sel
+Group=sel
+WorkingDirectory=/srv/sel/backend
+EnvironmentFile=/etc/sel/sel.env
+ExecStart=/srv/sel/backend/.venv/bin/python manage.py mantenimiento_sel
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sel

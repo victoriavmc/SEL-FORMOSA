@@ -1,0 +1,7 @@
+{% extends "correo/base.html" %}
+{% block contenido %}
+<p>Hola{% if nombre %} {{ nombre }}{% endif %},</p>
+<p>Un administrador restableció tu contraseña. Por seguridad, la contraseña no viaja por correo: ingresá con la contraseña temporal que te indicaron por otro medio y elegí una nueva al entrar.</p>
+<p style="margin:24px 0;"><a href="{{ ingreso }}" style="display:inline-block;background:#0050c8;color:#ffffff;text-decoration:none;padding:14px 22px;border-radius:8px;font-weight:bold;">Ir al inicio de sesión</a></p>
+<p style="font-size:13px;color:#4a5468;">La contraseña temporal vence en 24 horas.</p>
+{% endblock %}

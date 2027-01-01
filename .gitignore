@@ -1,0 +1,40 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+
+# Datos locales (base SQLite, archivos subidos)
+backend/data/*.sqlite3*
+backend/media/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Archivos comprimidos y copias locales (nunca se suben)
+*.zip
+*.tar
+*.tar.gz
+*.bak
+*.bak-*
+*.respaldo.*
+
+# Documentos internos del negocio (no se publican en el repositorio).
+/IMG/
+SEL_Catalogo.docx
+
+# Copias privadas de documentos del negocio (nunca se publican).
+/docs-privado/
+
+
+# Imágenes originales en alta resolución (copia local; las versiones optimizadas están en frontend/public/img).
+/imagenes-privadas/

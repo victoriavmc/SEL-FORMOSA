@@ -1,0 +1,44 @@
+# Ejemplo de producción. Reemplazar sel.ejemplo.com por el dominio real.
+# Caddy obtiene el certificado HTTPS solo. Validar con: caddy validate --config /etc/caddy/Caddyfile
+sel.ejemplo.com {
+	encode zstd gzip
+
+	# Cabeceras de seguridad para todo el sitio (el frontend lo sirve Caddy, no Django).
+	header {
+		Strict-Transport-Security "max-age=300"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# API de Django: sólo pasa por acá; Gunicorn escucha en 127.0.0.1.
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8000 {
+			header_up X-Forwarded-Proto https
+		}
+	}
+
+	# Fotos: Caddy las sirve desde MEDIA_ROOT (/var/lib/sel/media). Django no sirve archivos en producción.
+	handle /media/* {
+		root * /var/lib/sel
+		header Cache-Control "public, max-age=86400"
+		file_server
+	}
+
+	# Pantallas con tokens o sesiones: nunca se guardan en caché.
+	handle /clave/* {
+		root * /srv/sel/frontend/dist
+		header Cache-Control "no-store"
+		try_files {path} /index.html
+		file_server
+	}
+
+	# Resto del frontend compilado (npm run build).
+	handle {
+		root * /srv/sel/frontend/dist
+		try_files {path} /index.html
+		file_server
+	}
+}

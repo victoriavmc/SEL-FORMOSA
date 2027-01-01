@@ -1,0 +1,7 @@
+{% extends "correo/base.html" %}
+{% block contenido %}
+<p>Hola{% if nombre %} {{ nombre }}{% endif %},</p>
+<p>Te creamos una cuenta para el panel de SEL. Para activarla, creá tu contraseña.</p>
+<p style="margin:24px 0;"><a href="{{ enlace }}" style="display:inline-block;background:#0050c8;color:#ffffff;text-decoration:none;padding:14px 22px;border-radius:8px;font-weight:bold;">Activar mi cuenta</a></p><p style="font-size:13px;color:#4a5468;word-break:break-all;">Si el botón no funciona, copiá este enlace: <a href="{{ enlace }}" style="color:#0050c8;">{{ enlace }}</a></p>
+<p style="font-size:13px;color:#4a5468;">El enlace vence en {{ minutos }} minutos y se usa una sola vez. Nunca te pediremos tu contraseña por correo.</p>
+{% endblock %}

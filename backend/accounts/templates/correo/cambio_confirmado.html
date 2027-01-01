@@ -1,0 +1,7 @@
+{% extends "correo/base.html" %}
+{% block contenido %}
+<p>Hola{% if nombre %} {{ nombre }}{% endif %},</p>
+<p>Cambiaste tu contraseña de SEL. Si fuiste vos, no hace falta hacer nada más.</p>
+<p>Si no fuiste vos, avisá de inmediato a la administración.</p>
+<p style="margin:24px 0;"><a href="{{ ingreso }}" style="display:inline-block;background:#0050c8;color:#ffffff;text-decoration:none;padding:14px 22px;border-radius:8px;font-weight:bold;">Ir al inicio de sesión</a></p>
+{% endblock %}

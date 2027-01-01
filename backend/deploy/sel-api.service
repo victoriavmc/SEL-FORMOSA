@@ -1,0 +1,23 @@
+# Servicio de la API de SEL. Las variables viven en /etc/sel/sel.env (fuera del repositorio).
+[Unit]
+Description=SEL - API Django (Gunicorn)
+After=network.target
+
+[Service]
+User=sel
+Group=sel
+WorkingDirectory=/srv/sel/backend
+EnvironmentFile=/etc/sel/sel.env
+ExecStart=/srv/sel/backend/.venv/bin/gunicorn -c deploy/gunicorn.conf.py config.wsgi:application
+Restart=on-failure
+RestartSec=3
+
+# Endurecimiento: el proceso solo puede escribir en la base y las fotos.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sel
+
+[Install]
+WantedBy=multi-user.target
